@@ -1,0 +1,277 @@
+{
+  "project_name": "0PHASE — The Next Generation Digital Streetwear Experience",
+  "archetype": "EXPERIMENTAL BRUTALIST & EDITORIAL ARCHITECTURAL STREETWEAR",
+  "theme": "Dark dominant with electric cobalt campaigns (#2F6FF0), deep black, off-white and halftone textures",
+  "design_references": {
+    "GLYTCH": "Full-screen electric cobalt blue stage, oversized hollow/outlined grotesk typography positioned behind foreground cutout model, thin orbital ellipse with rotating anchor dot, bottom-right circular campaign thumb selectors, minimal high-contrast navigation.",
+    "THE_BORING_COLLECTION": "Deep navy to silver-grey halftone dot grain gradient, massive stacked top-left white heavy grotesk type, high-visibility cobalt technical badge ('LIMITED ONLY'), solid black 'SHOP NOW' CTA with razor border.",
+    "GARMENT_CAMPAIGN": "Corner-pinned massive headline overlapping central raw cutout/framed photo, halftone technical gradients, high-contrast micro technical telemetry annotations."
+  },
+  "typography": {
+    "headline_font": "Anton, 'Archivo Black', 'League Spartan', 'Impact', sans-serif",
+    "body_font": "Inter, 'Plus Jakarta Sans', system-ui, sans-serif",
+    "technical_mono_font": "'JetBrains Mono', 'Space Mono', 'SF Mono', monospace",
+    "hierarchy": {
+      "display_hero": "text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.88]",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.92]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight leading-none",
+      "h3": "text-xl sm:text-2xl font-bold uppercase tracking-normal",
+      "h4": "text-lg sm:text-xl font-bold uppercase tracking-normal",
+      "body": "text-sm sm:text-base font-normal text-neutral-300 leading-relaxed",
+      "caption_tech": "text-[10px] sm:text-xs font-mono uppercase tracking-[0.22em] text-neutral-400"
+    },
+    "text_compositions": [
+      "THE / NEXT / PHASE.",
+      "ZERO / IS THE / START.",
+      "NOTHING / STAYS / THE SAME.",
+      "SYSTEM / CORE / ARCHIVE.",
+      "PHASE.01 / KINETIC / SHELL."
+    ],
+    "typographic_tricks": {
+      "outlined_text": "[-webkit-text-stroke:1.5px_#2F6FF0] text-transparent hover:text-[#2F6FF0] transition-colors duration-300",
+      "outlined_white": "[-webkit-text-stroke:1px_rgba(255,255,255,0.75)] text-transparent",
+      "stacked_block": "flex flex-col select-none uppercase font-black"
+    }
+  },
+  "colors": {
+    "cobalt_primary": "#2F6FF0",
+    "cobalt_hover": "#1D5BE2",
+    "cobalt_deep": "#0F2E82",
+    "void_black": "#08080A",
+    "surface_black": "#111215",
+    "surface_elevated": "#1A1B20",
+    "pure_white": "#FFFFFF",
+    "off_white": "#F4F4F6",
+    "neutral_grey": "#8A8D98",
+    "border_dark": "rgba(255, 255, 255, 0.12)",
+    "border_cobalt": "rgba(47, 111, 240, 0.45)",
+    "halftone_glow": "radial-gradient(circle, rgba(47,111,240,0.3) 0%, rgba(8,8,10,0.95) 75%)"
+  },
+  "visual_enhancers": {
+    "halftone_pattern": "background-image: radial-gradient(rgba(47, 111, 240, 0.25) 1px, transparent 1px); background-size: 8px 8px;",
+    "orbital_rings": "A thin 1px circular/elliptical stroke (border-white/20 or border-[#2F6FF0]/40) with a pulsating micro marker dot orbiting via CSS animation.",
+    "glass_surfaces": "backdrop-blur-xl bg-black/75 border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.6)]",
+    "anti_ai_slop_rules": [
+      "No generic soft rounded card blobs: Use sharp 0px corners or subtle 2px-4px technical chamfers.",
+      "No centered template grids: Use high-tension asymmetric Swiss layouts with stacked typography colliding into imagery.",
+      "Never use default plain grey backgrounds: Layer subtle halftone noise or technical grid coordinates.",
+      "Do not use full-screen flat gradients; use structured radial lighting and grain."
+    ]
+  },
+  "navigation_and_header": {
+    "position": "fixed top-0 left-0 right-0 z-50",
+    "style": "bg-[#08080A]/85 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between",
+    "brand_element": "0PHASE user wordmark & glyph: white rounded-square '0' with black oval pupil + ultra-condensed 'PHASE' in white on electric cobalt banner",
+    "links": [
+      {"label": "DROPS", "path": "/shop", "test_id": "nav-drops-link"},
+      {"label": "COLLECTIONS", "path": "/collections", "test_id": "nav-collections-link"},
+      {"label": "MANIFESTO", "path": "/manifesto", "test_id": "nav-manifesto-link"},
+      {"label": "ARCHIVE", "path": "/about", "test_id": "nav-archive-link"}
+    ],
+    "action_buttons": [
+      {"name": "Search Trigger", "test_id": "nav-search-button"},
+      {"name": "Wishlist Trigger", "test_id": "nav-wishlist-button"},
+      {"name": "Cart Drawer Trigger", "test_id": "nav-cart-drawer-button"}
+    ]
+  },
+  "homepage_sections": [
+    {
+      "step": 1,
+      "name": "GLYTCH Campaign Hero",
+      "description": "Full-screen interactive hero with 3 selectable campaign phases (PHASE 01: KINETIC SHELL, PHASE 02: COBALT PROTOCOL, PHASE 03: ZERO GRAVITY). Outlined typography behind model, floating orbital rings, interactive pointer-tilt parallax, circular bottom-right phase selector triggers."
+    },
+    {
+      "step": 2,
+      "name": "Latest Drop Intro (Telemetry Ribbon)",
+      "description": "Infinite smooth ticker marquee with staggered typography, live stock countdown ('LIMITED 150 UNITS WORLDWIDE'), coordinates and release status."
+    },
+    {
+      "step": 3,
+      "name": "Oversized Brand Manifesto",
+      "description": "Giant stacked architectural headlines ('ZERO IS THE START / NOT A VOID'), interactive line-by-line hover highlight, technical fabric metrics."
+    },
+    {
+      "step": 4,
+      "name": "Featured Avant-Garde Products Grid",
+      "description": "High-tension Tetris bento grid with quick-add size selector overlay, wishlist toggle, colorway toggle, hover alternate angle swap."
+    },
+    {
+      "step": 5,
+      "name": "Sticky Campaign Storytelling",
+      "description": "Pinned editorial frame with scrubbed textual reveals: modular zippers, magnetic closures, weatherproof cobalt ripstop."
+    },
+    {
+      "step": 6,
+      "name": "Shop by Category (Architecture Grid)",
+      "description": "Outerwear, Heavy Knits, Utility Cargo, Headwear & Hardware, Footwear prototypes."
+    },
+    {
+      "step": 7,
+      "name": "Brand Philosophy & Spec Codex",
+      "description": "Split screen: left technical blueprint wireframe schematic, right philosophy manifesto with sound/motion cue."
+    },
+    {
+      "step": 8,
+      "name": "Horizontal Kinetic Campaign Gallery",
+      "description": "Drag-scroll / horizontal view showcasing raw editorial runway shots and Tokyo-Berlin brutalist backdrops."
+    },
+    {
+      "step": 9,
+      "name": "Quality & Material Engineering Lab",
+      "description": "300GSM french terry, Gore-Tex Pro lamination, recycled cobalt ocean ripstop, FIDLOCK magnetic snap specs."
+    },
+    {
+      "step": 10,
+      "name": "Featured Collection Banner ('Boring Collection' Halftone Poster)",
+      "description": "Halftone dot gradient poster style: massive white stacked type top-left, 'LIMITED ONLY' cobalt badge, 'SHOP NOW' obsidian pill button."
+    },
+    {
+      "step": 11,
+      "name": "Community & Visual Transmission",
+      "description": "User field reports and social transmissions with raw timestamp labels, location badges (SEOUL / NYC / BERLIN)."
+    },
+    {
+      "step": 12,
+      "name": "Transmission Sublink / Newsletter",
+      "description": "First-order 15% discount code generator upon email submission with micro validation and audio-visual feedback."
+    },
+    {
+      "step": 13,
+      "name": "Architectural High-Contrast Footer",
+      "description": "Massive 0PHASE typographic signature, grid navigation, live UTC time, currency switcher, system status dot."
+    }
+  ],
+  "image_urls": {
+    "campaign_hero_models": [
+      {
+        "id": "hero_model_01",
+        "category": "hero_campaign",
+        "url": "https://images.unsplash.com/photo-1559697242-a465f2578a95?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Two models in high-contrast urban technical streetwear jackets against sky backdrop"
+      },
+      {
+        "id": "hero_model_02",
+        "category": "hero_campaign",
+        "url": "https://images.unsplash.com/photo-1556755211-40b3588fe14e?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Avant-garde streetwear model wearing oversized grey structured jacket with technical typography patch"
+      },
+      {
+        "id": "hero_model_03",
+        "category": "hero_campaign",
+        "url": "https://images.pexels.com/photos/15416842/pexels-photo-15416842.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "High-fashion model in dark studio lighting posing in distressed experimental streetwear"
+      }
+    ],
+    "product_catalog": [
+      {
+        "id": "prod_01",
+        "title": "PHASE.01 KINETIC COBALT SHELL",
+        "category": "outerwear",
+        "price": 480,
+        "url": "https://images.unsplash.com/photo-1556755211-40b3588fe14e?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "secondary_url": "https://images.unsplash.com/photo-1532074198010-97d0c3700b7a?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "3-Layer waterproof membrane with laser cut ventilation and cobalt technical taped seams"
+      },
+      {
+        "id": "prod_02",
+        "title": "ARCHITECTURAL OVERSIZED HOODIE",
+        "category": "heavy_knits",
+        "price": 260,
+        "url": "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "secondary_url": "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "520GSM heavyweight loopback cotton with boxy drop-shoulder architectural block"
+      },
+      {
+        "id": "prod_03",
+        "title": "ZERO-SYS CARGO PANT v2",
+        "category": "pants",
+        "price": 320,
+        "url": "https://images.pexels.com/photos/25312248/pexels-photo-25312248.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "secondary_url": "https://images.unsplash.com/photo-1614214191247-5b2d3a734f1b?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Articulated knee construction with 8 magnetic Fidlock cargo chambers"
+      },
+      {
+        "id": "prod_04",
+        "title": "TACTICAL MODULAR BOMBER",
+        "category": "outerwear",
+        "price": 540,
+        "url": "https://images.pexels.com/photos/23371071/pexels-photo-23371071.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "secondary_url": "https://images.unsplash.com/photo-1645819133607-cd84092bee6f?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Removable thermal liner with reflective 0PHASE wordmark rear spine harness"
+      }
+    ],
+    "editorial_story_gallery": [
+      {
+        "url": "https://images.unsplash.com/photo-1684283377169-e3dcfec7790c?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "caption": "LOOK 01 // TOKYO BRUTALISM TRANSMISSION"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36759131/pexels-photo-36759131.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "LOOK 02 // SUBTERRANEAN BERLIN PROTOCOL"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1508216310976-c518daae0cdc?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "caption": "LOOK 03 // MONOCHROME CORE STUDY"
+      }
+    ]
+  },
+  "interactive_components": {
+    "virtual_try_on_panel": {
+      "status": "MOCKED_NOT_CONNECTED",
+      "badge_text": "VIRTUAL TRY-ON (NEURAL 3D PREVIEW - OFFLINE / SIMULATION ONLY)",
+      "ui_features": [
+        "Webcam feed simulator or preset avatar selector",
+        "Garment drape wireframe overlay in electric cobalt",
+        "Size fit estimator (chest, shoulder, sleeve drop index)",
+        "Warning pill: '3D Neural Mesh Server Disconnected - Displaying Static Fallback Model'"
+      ]
+    },
+    "pdp_product_detail": {
+      "features": [
+        "Gallery with click-to-zoom and full-bleed high-resolution viewer",
+        "Size selector (S, M, L, XL, XXL) with stock alert indicators",
+        "Interactive Size Guide Dialog with imperial/metric toggle",
+        "Quick Add to Cart and Instant Buy Now action buttons with active cart drawer reveal",
+        "Technical accordions: Composition, Fabric Weight, Ergonomics, Care, Shipping"
+      ]
+    },
+    "cart_drawer": {
+      "features": [
+        "Slide-over right panel with backdrop blur",
+        "Item count, size changer, quantity increment/decrement, line item removal",
+        "Free worldwide shipping progress bar (e.g. '$500 threshold')",
+        "Promo code input field supporting 'PHASE15'",
+        "Direct checkout button with test modal feedback"
+      ]
+    },
+    "customer_service_interfaces": [
+      {"name": "Order Tracking", "endpoint": "Mock tracking API with realistic step progress"},
+      {"name": "Returns & Exchange Portal", "endpoint": "Interactive multi-step return claim generator"},
+      {"name": "Size Guide Interactive Table", "endpoint": "Fit calculator by height and weight"}
+    ]
+  },
+  "motion_and_microinteractions": {
+    "library": "framer-motion",
+    "scrolling": "lenis smooth momentum scroll",
+    "stagger_duration": "0.08s per line or element",
+    "card_hover": "scale-[1.01] with crisp 1px border-[#2F6FF0] glow",
+    "button_active": "active:scale-[0.98] transition-transform duration-100",
+    "loader": "Full-screen dark intro with 0PHASE symbol SVG draw-in, percentage counter 00 to 100, followed by curtain wipe"
+  },
+  "mobile_specific_rules": {
+    "viewport_padding": "px-4 pt-20 pb-24",
+    "navigation": "Sticky bottom action bar (Search, Cart, Drops, Menu) + sleek top logo bar",
+    "hero": "Vertical stack with campaign model centered, typography condensed, swipeable phase cards",
+    "touch_targets": "Minimum 48px touch bounding box for all selectors and filter chips",
+    "horizontal_scrollers": "Native momentum snap scrolling for galleries with indicator track"
+  },
+  "instructions_to_main_agent": [
+    "Install and integrate framer-motion and lenis for high-end editorial momentum.",
+    "Implement the full interactive Campaign Hero with 3 distinct campaign presets that toggle copy, images, and orbital visual telemetry.",
+    "Use data-testid on all interactive elements (buttons, inputs, links, cart triggers, size selectors, filter chips).",
+    "Ensure the Virtual Try-On section is fully styled and interactive as a mock interface, with a prominent 'NOT CONNECTED' telemetry notice.",
+    "Implement the Cart Drawer and global state so users can add products from Hero, Catalog, and PDP seamlessly.",
+    "Create realistic mock datasets for products, order tracking numbers (e.g. '0P-8829-TOKYO'), and returns portal.",
+    "Do NOT use generic rounded cards or corporate purple gradients; maintain the raw electric cobalt (#2F6FF0) and brutalist monochrome aesthetic."
+  ]
+}
