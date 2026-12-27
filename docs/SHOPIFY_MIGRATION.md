@@ -95,7 +95,23 @@ Recommended start: duplicate **Dawn** (keeps native cart/checkout/customer logic
 | `POST /api/returns` | Shopify **self-serve returns** (customer accounts) or a returns app (Loop, ReturnGO); keep the same fields |
 | Order tracking | customer order status page / tracking app (e.g. AfterShip) |
 
-## 8. Migration checklist
+## 8. Pages added in the refinement round
+| Prototype | Shopify |
+|---|---|
+| `/` Home (Hero → Manifesto → Brand CTA → Drop intro + Featured → Lookbook gallery → Campaigns CTA → Newsletter) | `templates/index.json` |
+| `/brand` (`pages/BrandCampaigns.jsx → Brand`) | `templates/page.brand.json` reusing manifesto, philosophy, chamber, material, community sections |
+| `/drop` (`pages/Shop.jsx`) | `templates/collection.json` for the drop collection (or `collection.all`), collection tabs = `linklists`, category chips = Search & Discovery filters |
+| `/campaigns` (`Lookbook` per campaign) | `templates/page.campaigns.json` → `sections/lookbook.liquid` (blocks: image, colours, headline, statement, collection picker for “shop the look”) |
+| `/journal`, `/journal/:slug` (`data/journal.js`) | Blog **journal** → `templates/blog.json` + `templates/article.json` |
+| `/account/login`, `/register`, `/verify`, `/forgot`, `/reset` (`pages/account/Auth.jsx`, service in `lib/account.js`) | New **Customer Accounts** (hosted login + email OTP handled by Shopify) or classic `templates/customers/login.liquid`, `register.liquid`, `reset_password.liquid`, `activate_account.liquid` |
+| `/account`, `/account/orders/:id` (`pages/account/Dashboard.jsx`) | `customers/account.liquid`, `customers/addresses.liquid` (`{% form 'customer_address' %}`), `customers/order.liquid` (`order.fulfillments` for the timeline) |
+| `/checkout` + `/order/confirmed` (`pages/Checkout.jsx`) | **Replace entirely** with Shopify native checkout (`/checkout`) and the order status / Thank-you page (customise via Checkout Extensibility). The prototype collects no payment data and creates no order. |
+| `/track-order`, `/where-is-my-order` | order status page link / tracking app; timeline = `snippets/order-timeline.liquid` |
+| `/policies/exchange`, `/policies/cancellation`, shipping, returns, privacy, terms | Settings → Policies + `templates/page.policy.json` |
+| `Chatbot.jsx` (rule-based shortcuts, no AI) | `snippets/support-widget.liquid` or Shopify Inbox / helpdesk app; connect AI via your backend only |
+| `/launch` (`pages/Launch.jsx`, `config/launch.js`) | `templates/password.liquid` + `sections/launch-countdown.liquid`. Countdown target `2027-01-07T19:00:00+05:30`. **Removing the password page at launch is a manual step** (Online Store → Preferences) — the countdown does not publish the store. |
+
+## 9. Migration checklist
 1. Duplicate Dawn → add `0phase-base.css`, fonts, settings.
 2. Build header/footer/cart drawer; verify native cart + checkout.
 3. Build `card-product` + collection + product templates; create metafields/metaobjects (§5).

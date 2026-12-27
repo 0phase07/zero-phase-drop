@@ -9,15 +9,15 @@ import { paymentMethods } from "@/data/site";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 export default function Cart() {
-  usePageMeta("Cart");
+  usePageMeta("Bag");
   const { lines, count, subtotal } = useShop();
   const recs = products.filter((p) => !lines.some((l) => l.handle === p.handle)).slice(0, 4);
   return (
     <>
-      <PageHero index="13" label={`Cart — ${count} items`} lines={lines.length ? ["YOUR", "CART"] : ["EMPTY", "CART"]} />
+      <PageHero index="13" label={`Bag — ${count} items`} lines={lines.length ? ["YOUR", "BAG"] : ["EMPTY", "BAG"]} />
       <section className="bg-[var(--off)] wrap pb-20" data-testid="cart-page">
         {lines.length === 0 ? (
-          <div data-testid="cart-page-empty"><p className="text-black/70">Your cart is empty.</p><Link to="/shop" className="btn-solid mt-6" data-testid="cart-page-shop-link">Shop all</Link></div>
+          <div data-testid="cart-page-empty"><p className="text-black/70">Your bag is empty.</p><Link to="/drop" className="btn-solid mt-6" data-testid="cart-page-shop-link">Shop the drop</Link></div>
         ) : (
           <div className="grid gap-12 md:grid-cols-12">
             <ul className="md:col-span-7 border-t border-black/10">{lines.map((l) => <CartLine key={l.handle + l.size} line={l} />)}</ul>

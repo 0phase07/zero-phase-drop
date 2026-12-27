@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PackageSearch } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Field } from "@/components/forms/Form";
+import { Timeline } from "@/pages/account/Dashboard";
 import { isEmail } from "@/lib/format";
 import { usePageMeta } from "@/lib/usePageMeta";
 
@@ -22,7 +23,7 @@ export default function Track() {
   };
   return (
     <>
-      <PageHero index="12" label="Order tracking" lines={["TRACK", "ORDER"]} intro="Enter your order details. Live tracking appears here once the store is connected to Shopify." />
+      <PageHero index="12" label="Where is my order?" lines={["TRACK", "ORDER"]} intro="Enter your order details. Live tracking appears here once the store is connected to Shopify." />
       <section className="bg-[var(--off)] wrap grid gap-12 pb-24 md:grid-cols-12">
         <form noValidate onSubmit={submit} className="grid gap-6 md:col-span-6" data-testid="track-form">
           <Field label="Order number" error={err.order}><input className="field" placeholder="#1001" value={v.order} onChange={(e) => { setV({ ...v, order: e.target.value }); setDone(false); }} aria-invalid={!!err.order} data-testid="track-order-input" /></Field>
@@ -37,7 +38,7 @@ export default function Track() {
               <p className="mt-2 text-black/70">Order lookups require the Shopify store connection, which isn’t live yet — so no status is shown for {v.order.trim()}. Need help now? <Link to="/contact" className="underline">Contact support</Link>.</p>
             </div>
           ) : (
-            <ol className="border-t border-black/15">{["Order placed", "Processing", "Shipped", "Delivered"].map((s, i) => <li key={s} className="flex items-center justify-between border-b border-black/15 py-4"><span className="display-mid text-xl text-black/40">{s}</span><span className="font-mono text-xs text-black/40">0{i + 1}</span></li>)}</ol>
+            <div><p className="label mb-5 text-black/55">Status timeline</p><Timeline testId="track-timeline" /></div>
           )}
         </div>
       </section>

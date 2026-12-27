@@ -81,7 +81,7 @@ function Buy({ p }) {
         <div className="space-y-2"><button type="button" disabled className="btn-solid w-full h-14" data-testid="pdp-sold-out-button">Sold out</button><p className="text-sm text-black/60">Back-in-stock alerts connect via Shopify apps — [placeholder].</p></div>
       ) : (
         <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" onClick={() => go(false)} className="btn-solid h-14" data-testid="pdp-add-to-cart-button">Add to cart</button>
+          <button type="button" onClick={() => go(false)} className="btn-solid h-14" data-testid="pdp-add-to-cart-button">Add to bag</button>
           <button type="button" onClick={() => go(true)} className="btn-cobalt h-14" data-testid="pdp-buy-now-button">Buy now</button>
         </div>
       )}
@@ -124,9 +124,9 @@ export default function Product() {
         <div className="md:col-span-7"><Gallery p={p} /></div>
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28 space-y-8">
-            <nav className="label text-black/55" aria-label="Breadcrumb"><Link to="/shop" className="link-u">Shop</Link> / {col && <Link to={`/collections/${col.handle}`} className="link-u">{col.title}</Link>} / {p.type}</nav>
+            <nav className="label text-black/55" aria-label="Breadcrumb"><Link to="/drop" className="link-u">The Drop</Link> / {col && <Link to={`/collections/${col.handle}`} className="link-u">{col.title}</Link>} / {p.type}</nav>
             <div>
-              <h1 className="display text-6xl md:text-7xl" data-testid="product-title">{p.title}</h1>
+              <h1 className="display text-5xl md:text-6xl" data-testid="product-title">{p.title}</h1>
               <div className="mt-4 flex items-center justify-between"><span className="font-mono text-lg" data-testid="product-price">{formatPrice(p.price)}</span>
                 <span className={`label ${isSoldOut(p) ? "text-[#d33]" : "text-[var(--cobalt)]"}`} data-testid="product-availability">{isSoldOut(p) ? "Sold out" : p.variants.some((v) => !v.availableForSale) ? "Limited sizes" : "Available"}</span></div>
             </div>

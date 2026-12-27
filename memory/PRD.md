@@ -25,6 +25,14 @@
 ## Not connected / placeholders
 Shopify checkout & payments, try-on provider, order tracking, reviews app, email sending, customer accounts. All product names/prices/images/policies are placeholders. Campaign models are AI-generated placeholders.
 
+## Refinement round (2026-12-27)
+- Five-page architecture + new nav (Home · The Brand · The Drop · Campaigns · Journal); sticky black header with search/account/bag; /shop→/drop, /about→/brand redirects
+- Home trimmed to campaign-led flow; Brand page (manifesto, philosophy, 3D chamber, material, community); Campaigns page (3 lookbooks with shop-the-look + gallery + poster); Journal list + article pages
+- The Drop: compact header, collection tabs, category chips with counts, size/stock/sort toolbar, visible "Add" quick-add on every card, mobile-friendly card text
+- Account screens (login, sign-up, OTP with paste/resend timer, forgot, reset, dashboard tabs, device-only addresses, order details w/ timeline) — service NOT CONNECTED
+- Checkout preview (contact/guest, shipping, delivery, payment choice, review) + premium thank-you page — no payment/order
+- Support chat widget (rule-based shortcuts, AI not connected); Exchange + Cancellation policies; footer rebuilt with newsletter; standalone /launch countdown to 2027-01-07 19:00 IST
+
 ## Backlog
 - P0: user uploads real products/photos/logo → swap data; Shopify theme build per migration doc
 - P1: connect try-on provider; real social feed; GLB garment models

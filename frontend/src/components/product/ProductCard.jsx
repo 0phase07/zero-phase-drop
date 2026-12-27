@@ -30,8 +30,8 @@ function QuickAdd({ product, open, onDone }) {
     setTimeout(() => { setAdded(null); onDone?.(); }, 1100);
   };
   return (
-    <div className={`absolute inset-x-0 bottom-0 z-10 translate-y-full bg-[var(--ink)] p-3 text-white transition-transform duration-500 [transition-timing-function:var(--ease-out)] ${open ? "translate-y-0" : "md:group-hover:translate-y-0 md:group-focus-within:translate-y-0"}`} data-testid={`quick-add-panel-${product.handle}`}>
-      <p className="label mb-2 text-white/60">{added ? "Added to cart" : "Quick add — select size"}</p>
+    <div className={`absolute inset-x-0 bottom-0 z-10 bg-[var(--ink)] p-3 text-white transition-transform duration-500 [transition-timing-function:var(--ease-out)] ${open ? "translate-y-0" : "translate-y-full"}`} data-testid={`quick-add-panel-${product.handle}`}>
+      <div className="mb-2 flex items-center justify-between"><p className="label text-white/60">{added ? "Added to bag" : "Select size"}</p><button type="button" onClick={onDone} aria-label="Close quick add" className="grid h-7 w-7 place-items-center hover:text-[var(--cobalt)]" data-testid={`quick-add-close-${product.handle}`}><Plus size={16} className="rotate-45" /></button></div>
       <div className="flex flex-wrap gap-1.5">
         {product.variants.map((v) => (
           <button key={v.id} type="button" disabled={!v.availableForSale} onClick={() => pick(v)} className={`h-9 min-w-[40px] px-2 font-mono text-xs border transition-colors ${added === v.id ? "bg-[var(--cobalt)] border-[var(--cobalt)]" : "border-white/25 hover:bg-white hover:text-[var(--ink)]"} disabled:line-through disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-white`} data-testid={`quick-add-${product.handle}-${v.id}`} aria-label={`Add size ${v.title}${v.availableForSale ? "" : " (sold out)"}`}>
@@ -63,15 +63,15 @@ export function ProductCard({ product: p, index = 0, large = false, dark = false
         <WishButton handle={p.handle} className="absolute right-3 top-3 z-10" />
         {!soldOut && (
           <>
-            <button type="button" onClick={() => setQa((v) => !v)} aria-label="Quick add" aria-expanded={qa} className="absolute bottom-3 right-3 z-20 grid h-10 w-10 place-items-center bg-[var(--cobalt)] text-white transition-transform active:scale-90 md:hidden" data-testid={`quick-add-toggle-${p.handle}`}><Plus size={18} className={`transition-transform ${qa ? "rotate-45" : ""}`} /></button>
+            {!qa && <button type="button" onClick={() => setQa(true)} aria-label="Quick add to bag" aria-expanded={qa} className="absolute bottom-3 right-3 z-20 inline-flex h-10 items-center gap-1.5 bg-[var(--cobalt)] px-3 label-sm font-semibold text-white transition-[transform,background-color] hover:bg-[var(--ink)] active:scale-90" data-testid={`quick-add-toggle-${p.handle}`}><Plus size={16} /><span className="hidden sm:inline">Add</span></button>}
             <QuickAdd product={p} open={qa} onDone={() => setQa(false)} />
           </>
         )}
       </div>
-      <div className={`mt-3 flex items-start justify-between gap-3 ${dark ? "text-white" : ""}`}>
+      <div className={`mt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3 ${dark ? "text-white" : ""}`}>
         <div className="min-w-0">
           <p className={`label ${dark ? "text-white/50" : "text-black/50"}`}>{pad2(index + 1)} — {p.type}</p>
-          <Link to={`/products/${p.handle}`} className="mt-1 block display-mid text-xl md:text-2xl leading-none hover:text-[var(--cobalt)] transition-colors">{p.title}</Link>
+          <Link to={`/products/${p.handle}`} className="mt-1 block display-mid text-base sm:text-xl md:text-2xl leading-none hover:text-[var(--cobalt)] transition-colors">{p.title}</Link>
           <div className="mt-2 flex flex-wrap gap-x-2 font-mono text-[11px]" aria-label="Available sizes">
             {p.variants.map((v) => <span key={v.id} className={v.availableForSale ? "" : "line-through opacity-35"}>{v.title}</span>)}
           </div>

@@ -20,8 +20,25 @@ import Track from "@/pages/Track";
 import Cart from "@/pages/Cart";
 import Search from "@/pages/Search";
 import Wishlist from "@/pages/Wishlist";
-import { FAQ, SizeGuidePage, Account, NotFound } from "@/pages/Misc";
-import { About, ManifestoPage } from "@/pages/Editorial";
+import { FAQ, SizeGuidePage, NotFound } from "@/pages/Misc";
+import { ManifestoPage } from "@/pages/Editorial";
+import { Brand, Campaigns } from "@/pages/BrandCampaigns";
+import Journal, { Article } from "@/pages/Journal";
+import Checkout, { OrderConfirmed } from "@/pages/Checkout";
+import Launch from "@/pages/Launch";
+import { Login, Register, VerifyOtp, Forgot, Reset } from "@/pages/account/Auth";
+import { AccountDashboard, OrderDetail } from "@/pages/account/Dashboard";
+import { Chatbot } from "@/components/layout/Chatbot";
+import { Navigate, useParams } from "react-router-dom";
+
+function Redirect({ to }) {
+  const { search } = useLocation();
+  return <Navigate to={to + search} replace />;
+}
+function PolicyRoute() {
+  const { kind } = useParams();
+  return ["exchange", "cancellation"].includes(kind) ? <Policy kind={kind} index="15" /> : <NotFound />;
+}
 
 function Curtain() {
   const { pathname } = useLocation();
@@ -30,6 +47,7 @@ function Curtain() {
 
 function Shell() {
   const { pathname } = useLocation();
+  if (pathname === "/launch") return <><SmoothScroll /><Launch /></>;
   return (
     <>
       <SmoothScroll />
@@ -39,10 +57,25 @@ function Shell() {
       <main key={pathname} id="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Shop />} />
+          <Route path="/drop" element={<Shop />} />
+          <Route path="/shop" element={<Redirect to="/drop" />} />
           <Route path="/collections/:handle" element={<Shop />} />
           <Route path="/products/:handle" element={<Product />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/brand" element={<Brand />} />
+          <Route path="/about" element={<Redirect to="/brand" />} />
+          <Route path="/campaigns" element={<Campaigns />} />
+          <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:slug" element={<Article />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order/confirmed" element={<OrderConfirmed />} />
+          <Route path="/account/login" element={<Login />} />
+          <Route path="/account/register" element={<Register />} />
+          <Route path="/account/verify" element={<VerifyOtp />} />
+          <Route path="/account/forgot" element={<Forgot />} />
+          <Route path="/account/reset" element={<Reset />} />
+          <Route path="/account/orders/:id" element={<OrderDetail />} />
+          <Route path="/where-is-my-order" element={<Track />} />
+          <Route path="/policies/:kind" element={<PolicyRoute />} />
           <Route path="/manifesto" element={<ManifestoPage />} />
           <Route path="/size-guide" element={<SizeGuidePage />} />
           <Route path="/faq" element={<FAQ />} />
@@ -53,7 +86,7 @@ function Shell() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/search" element={<Search />} />
           <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/account" element={<Account />} />
+          <Route path="/account" element={<AccountDashboard />} />
           <Route path="/privacy" element={<Policy kind="privacy" index="16" />} />
           <Route path="/terms" element={<Policy kind="terms" index="17" />} />
           <Route path="*" element={<NotFound />} />
@@ -63,6 +96,7 @@ function Shell() {
       <CartDrawer />
       <SearchOverlay />
       <OfferPill />
+      <Chatbot />
       <Toaster position="bottom-right" />
     </>
   );

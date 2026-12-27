@@ -15,7 +15,7 @@ export function MobileMenu({ open, onClose }) {
     if (open) l?.stop(); else l?.start();
     return () => { getLenis()?.start(); };
   }, [open]);
-  const links = [...nav, { label: "Wishlist", to: "/wishlist" }, { label: "Account", to: "/account" }];
+  const links = [...nav, { label: "Wishlist", to: "/wishlist" }, { label: "Account", to: "/account" }, { label: "Support", to: "/contact" }];
   return (
     <AnimatePresence>
       {open && (
@@ -28,7 +28,7 @@ export function MobileMenu({ open, onClose }) {
             {links.map((n, i) => (
               <div key={n.to} className="overflow-hidden border-b border-white/10">
                 <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.05 }}>
-                  <Link to={n.to} onClick={onClose} className="flex items-baseline justify-between py-3 display text-[11vw] sm:text-7xl active:text-[var(--cobalt)]" data-testid={`mobile-nav-${n.label.toLowerCase()}-link`}>
+                  <Link to={n.to} onClick={onClose} className="flex items-baseline justify-between py-3 display text-[10vw] sm:text-7xl active:text-[var(--cobalt)]" data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s/g, "-")}-link`}>
                     {n.label}
                     <span className="label text-white/50">{n.label === "Wishlist" ? `(${wishlist.length})` : `0${i + 1}`}</span>
                   </Link>

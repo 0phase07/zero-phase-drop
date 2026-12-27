@@ -1,17 +1,19 @@
 // SITE CONTENT — navigation, policies, FAQ, size guide. All policy text is a placeholder until 0PHASE provides final copy.
 export const nav = [
-  { label: "Shop", to: "/shop" },
-  { label: "Collections", to: "/collections/zero-state" },
-  { label: "About", to: "/about" },
-  { label: "Manifesto", to: "/manifesto" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", to: "/", match: ["/"] },
+  { label: "The Brand", to: "/brand", match: ["/brand", "/about", "/manifesto"] },
+  { label: "The Drop", to: "/drop", match: ["/drop", "/shop", "/collections", "/products"] },
+  { label: "Campaigns", to: "/campaigns", match: ["/campaigns"] },
+  { label: "Journal", to: "/journal", match: ["/journal"] },
 ];
 
 export const footerNav = [
-  { title: "Shop", links: [["Shop all", "/shop"], ["Zero State", "/collections/zero-state"], ["Signal", "/collections/signal"], ["Core", "/collections/core"], ["Search", "/search"], ["Wishlist", "/wishlist"]] },
-  { title: "Help", links: [["Size guide", "/size-guide"], ["Shipping", "/shipping"], ["Returns & exchanges", "/returns"], ["Track order", "/track-order"], ["FAQ", "/faq"], ["Contact", "/contact"]] },
-  { title: "0PHASE", links: [["About", "/about"], ["Manifesto", "/manifesto"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
+  { title: "Explore", links: [["Home", "/"], ["The Brand", "/brand"], ["The Drop", "/drop"], ["Campaigns", "/campaigns"], ["Journal", "/journal"]] },
+  { title: "Customer care", links: [["Contact", "/contact"], ["FAQ", "/faq"], ["Size guide", "/size-guide"], ["Shipping", "/shipping"], ["Returns", "/returns"]] },
+  { title: "Account", links: [["Login", "/account/login"], ["Sign up", "/account/register"], ["My orders", "/account?tab=orders"], ["Track order", "/track-order"]] },
 ];
+
+export const policyLinks = [["Shipping", "/shipping"], ["Returns & refunds", "/returns"], ["Exchanges", "/policies/exchange"], ["Cancellations", "/policies/cancellation"], ["Privacy", "/privacy"], ["Terms", "/terms"]];
 
 // Replace "#" handles with real profile URLs.
 export const social = [
@@ -64,6 +66,25 @@ export const policies = {
       { h: "Condition", p: "[Item condition requirements placeholder.]" },
       { h: "Exchanges", p: "[Exchange process placeholder.]" },
       { h: "Refunds", p: "[Refund method and timing placeholder.]" },
+    ],
+  },
+  exchange: {
+    title: "Exchange policy",
+    lines: ["EXCH", "ANGE"],
+    sections: [
+      { h: "Eligibility", p: "[Which items can be exchanged — placeholder.]" },
+      { h: "Exchange window", p: "[Number of days — placeholder.]" },
+      { h: "How it works", p: "Start a request on the Returns & exchanges page. [Process details placeholder.]" },
+      { h: "Costs", p: "[Who covers exchange shipping — placeholder.]" },
+    ],
+  },
+  cancellation: {
+    title: "Cancellation policy",
+    lines: ["CANCEL", "LATION"],
+    sections: [
+      { h: "Cancellation window", p: "[When an order can still be cancelled — placeholder.]" },
+      { h: "How to cancel", p: "[Contact method placeholder.]" },
+      { h: "Refund of cancelled orders", p: "[Refund timing placeholder.]" },
     ],
   },
   privacy: {

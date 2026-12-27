@@ -19,7 +19,7 @@ export function Categories() {
           const n = products.filter((p) => p.category === c.id).length;
           return (
             <li key={c.id} className="border-b border-black/15">
-              <Link to={`/shop?category=${c.id}`} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} className="group wrap flex items-center justify-between py-4 md:py-6 transition-colors duration-300 hover:bg-[var(--cobalt)] hover:text-white" data-testid={`category-link-${c.id}`}>
+              <Link to={`/drop?category=${c.id}`} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} className="group wrap flex items-center justify-between py-4 md:py-6 transition-colors duration-300 hover:bg-[var(--cobalt)] hover:text-white" data-testid={`category-link-${c.id}`}>
                 <span className="flex items-baseline gap-4 md:gap-8">
                   <span className="font-mono text-xs md:text-sm">{pad2(i + 1)}</span>
                   <span className="display text-[13vw] md:text-[8vw] transition-[letter-spacing] duration-500 group-hover:tracking-[-0.02em]">{c.label}</span>

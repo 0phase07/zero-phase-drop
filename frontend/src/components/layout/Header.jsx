@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, ShoppingBag, Heart, User, Menu } from "lucide-react";
+import { Search, ShoppingBag, User, Menu } from "lucide-react";
 import { nav } from "@/data/site";
 import { useShop } from "@/store/ShopContext";
 import { Wordmark } from "@/graphics/Logo";
@@ -19,11 +19,10 @@ const IconBtn = ({ label, onClick, to, children, testId, badge }) => {
 };
 
 export function Header() {
-  const { count, wishlist, setCartOpen, setSearchOpen, heroTone } = useShop();
+  const { count, setCartOpen, setSearchOpen } = useShop();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-  const home = pathname === "/";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -33,34 +32,31 @@ export function Header() {
   }, []);
   useEffect(() => { setMenu(false); }, [pathname]);
 
-  const solid = scrolled || !home;
-  const light = home && !scrolled && heroTone === "light";
+  const isActive = (n) => n.match.some((m) => (m === "/" ? pathname === "/" : pathname === m || pathname.startsWith(m + "/")));
   return (
     <>
-      <header data-testid="site-header" className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-500 border-b ${solid ? "bg-[#08080a]/90 backdrop-blur-md text-white border-white/10" : "bg-transparent border-transparent"} ${light ? "text-[var(--ink)]" : "text-white"}`}>
-        <div className="wrap flex h-16 md:h-[76px] items-center justify-between gap-4">
-          <Link to="/" aria-label="0PHASE home" data-testid="header-logo-link" className="shrink-0 transition-transform duration-300 hover:-rotate-2">
-            <Wordmark plate className="h-9 md:h-10" />
+      <header data-testid="site-header" className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08080a] text-white transition-[height,box-shadow] duration-500 ${scrolled ? "shadow-[0_10px_30px_rgba(0,0,0,.25)]" : ""}`}>
+        <div className={`wrap grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height] duration-500 ${scrolled ? "h-14 md:h-16" : "h-16 md:h-[72px]"}`}>
+          <Link to="/" aria-label="0PHASE home" data-testid="header-logo-link" className="shrink-0 justify-self-start transition-opacity duration-300 hover:opacity-80">
+            <Wordmark className="h-6 md:h-7" />
           </Link>
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
             {nav.map((n) => {
-              const base = "/" + n.to.split("/")[1];
-              const isActive = pathname === n.to || pathname.startsWith(base + "/") || pathname === base;
+              const on = isActive(n);
               return (
-              <Link key={n.to} to={n.to} aria-current={isActive ? "page" : undefined} data-testid={`nav-${n.label.toLowerCase()}-link`} className="relative px-4 py-2 label-sm font-medium">
+              <Link key={n.to} to={n.to} aria-current={on ? "page" : undefined} data-testid={`nav-${n.label.toLowerCase().replace(/\s/g, "-")}-link`} className={`relative px-4 py-2 label-sm font-medium transition-colors duration-300 ${on ? "text-white" : "text-white/70 hover:text-white"}`}>
                     <span className="relative z-10">{n.label}</span>
-                    {isActive && <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-[var(--cobalt)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                    {on && <motion.span layoutId="nav-active" className="absolute inset-x-4 -bottom-0.5 h-[2px] bg-[var(--cobalt)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               </Link>
               );
             })}
           </nav>
-          <div className="flex items-center">
+          <div className="flex items-center justify-self-end">
             <IconBtn label="Search" onClick={() => setSearchOpen(true)} testId="header-search-button"><Search size={19} strokeWidth={1.6} /></IconBtn>
             <span className="hidden sm:contents">
               <IconBtn label="Account" to="/account" testId="header-account-link"><User size={19} strokeWidth={1.6} /></IconBtn>
-              <IconBtn label="Wishlist" to="/wishlist" testId="header-wishlist-link" badge={wishlist.length}><Heart size={19} strokeWidth={1.6} /></IconBtn>
             </span>
-            <IconBtn label="Open cart" onClick={() => setCartOpen(true)} testId="header-cart-button" badge={count}><ShoppingBag size={19} strokeWidth={1.6} /></IconBtn>
+            <IconBtn label="Open bag" onClick={() => setCartOpen(true)} testId="header-cart-button" badge={count}><ShoppingBag size={19} strokeWidth={1.6} /></IconBtn>
             <span className="lg:hidden"><IconBtn label="Open menu" onClick={() => setMenu(true)} testId="header-menu-button"><Menu size={22} strokeWidth={1.6} /></IconBtn></span>
           </div>
         </div>

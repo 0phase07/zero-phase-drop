@@ -28,12 +28,11 @@ export function DiscountField({ dark = true }) {
   );
 }
 
-export function CheckoutNotice({ dark = true }) {
-  const [shown, setShown] = useState(false);
+export function CheckoutNotice({ dark = true, onNavigate }) {
   return (
     <div>
-      <button type="button" className={`${dark ? "btn-cobalt" : "btn-solid"} w-full h-14`} onClick={() => setShown(true)} data-testid="checkout-button">Checkout</button>
-      {shown && <p role="status" className={`mt-3 text-xs leading-relaxed ${dark ? "text-white/70" : "text-black/70"}`} data-testid="checkout-notice">Checkout is handled by Shopify and is not connected in this prototype. No payment has been taken.</p>}
+      <Link to="/checkout" onClick={onNavigate} className={`${dark ? "btn-cobalt" : "btn-solid"} w-full h-14`} data-testid="checkout-button">Checkout</Link>
+      <p className={`mt-3 text-xs leading-relaxed ${dark ? "text-white/60" : "text-black/60"}`} data-testid="checkout-notice">Guest or account checkout. Payment is completed on Shopify’s secure checkout.</p>
     </div>
   );
 }
@@ -69,14 +68,14 @@ export function CartDrawer() {
     <Sheet open={cartOpen} onOpenChange={setCartOpen}>
       <SheetContent side="right" className="flex w-full flex-col gap-0 border-l border-white/10 bg-[var(--ink)] p-0 text-white sm:max-w-[460px] [&>button]:text-white [&>button]:top-6" data-testid="cart-drawer">
         <div className="border-b border-white/10 px-6 py-5">
-          <SheetTitle className="display text-4xl text-white">Cart <span className="text-[var(--cobalt)]">({count})</span></SheetTitle>
-          <SheetDescription className="label mt-2 text-white/50">Prototype cart — saved on this device</SheetDescription>
+          <SheetTitle className="display text-4xl text-white">Bag <span className="text-[var(--cobalt)]">({count})</span></SheetTitle>
+          <SheetDescription className="label mt-2 text-white/50">Saved on this device</SheetDescription>
         </div>
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col justify-center px-6" data-testid="cart-empty-state">
             <p className="display text-7xl outline-white">Empty.</p>
             <p className="mt-4 text-white/70">Nothing here yet. The next phase starts with one piece.</p>
-            <Link to="/shop" onClick={close} className="btn-cobalt mt-8 self-start" data-testid="cart-empty-shop-link">Shop all</Link>
+            <Link to="/drop" onClick={close} className="btn-cobalt mt-8 self-start" data-testid="cart-empty-shop-link">Shop the drop</Link>
           </div>
         ) : (
           <>
@@ -85,8 +84,8 @@ export function CartDrawer() {
               <DiscountField />
               <div className="flex items-baseline justify-between"><span className="label text-white/60">Subtotal</span><span className="font-mono" data-testid="cart-subtotal">{subtotal == null ? "Calculated at checkout" : formatPrice(subtotal)}</span></div>
               <p className="text-xs text-white/50">Shipping and taxes calculated at checkout. [Shipping info placeholder]</p>
-              <CheckoutNotice />
-              <Link to="/cart" onClick={close} className="block text-center label link-u text-white/80" data-testid="cart-view-full-link">View full cart</Link>
+              <CheckoutNotice onNavigate={close} />
+              <Link to="/cart" onClick={close} className="block text-center label link-u text-white/80" data-testid="cart-view-full-link">View full bag</Link>
             </div>
           </>
         )}

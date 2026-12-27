@@ -13,7 +13,7 @@ export function Featured() {
           <p className="label mb-6 text-black/55">/04 — Selected pieces</p>
           <MaskLines lines={["SELECTED", "PIECES"]} className="display text-[14vw] md:text-[8.5vw] text-[var(--ink)]" lineClassName={(i) => (i === 1 ? "text-[var(--cobalt)]" : "")} />
         </div>
-        <Link to="/shop" className="group inline-flex items-center gap-3 label-sm font-semibold link-u self-start md:self-end" data-testid="featured-shop-all-link">Shop all ({products.length}) <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></Link>
+        <Link to="/drop" className="group inline-flex items-center gap-3 label-sm font-semibold link-u self-start md:self-end" data-testid="featured-shop-all-link">Shop all ({products.length}) <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></Link>
       </div>
       <div className="grid gap-x-5 gap-y-14 md:grid-cols-12">
         <div className="md:col-span-7"><ProductCard product={a} index={0} large /></div>

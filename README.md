@@ -38,6 +38,17 @@ docs/SHOPIFY_MIGRATION.md
 ```
 
 ## Routes
+Main navigation: `/` Home · `/brand` The Brand · `/drop` The Drop · `/campaigns` Campaigns · `/journal` Journal (+ `/journal/:slug`)
+
+Shopping: `/collections/:handle` · `/products/:handle` · `/cart` (bag) · `/checkout` (preview) · `/order/confirmed` · `/search` · `/wishlist`
+
+Account (frontend only): `/account/login` · `/account/register` · `/account/verify` (OTP) · `/account/forgot` · `/account/reset` · `/account` (overview, orders, addresses, info) · `/account/orders/:id`
+
+Support & policies: `/track-order` (`/where-is-my-order`) · `/returns` · `/shipping` · `/policies/exchange` · `/policies/cancellation` · `/privacy` · `/terms` · `/faq` · `/size-guide` · `/contact` · `/manifesto`
+
+Launch: `/launch` — standalone countdown to **7 Jan 2027, 7:00 PM IST** (`src/config/launch.js`). Old `/shop` and `/about` redirect to `/drop` and `/brand`.
+
+## Old routes (first build)
 `/` · `/shop` · `/collections/:handle` · `/products/:handle` · `/about` · `/manifesto` · `/size-guide` · `/faq` · `/contact` · `/shipping` · `/returns` · `/track-order` · `/cart` · `/search` · `/wishlist` · `/account` · `/privacy` · `/terms`
 
 ## Replacing content
@@ -51,6 +62,9 @@ docs/SHOPIFY_MIGRATION.md
 | 3D model | `<Scene3D modelUrl="/models/x.glb" />` in `src/sections/home/Chamber.jsx` |
 
 ## Not connected (by design)
+- **Customer accounts** — all screens built (login, sign-up, OTP, forgot/reset, dashboard, addresses, orders); `src/lib/account.js` returns “not connected”. Addresses save on-device only.
+- **Checkout** — `/checkout` is a 5-step visual preview with a preview success page; it collects no card data and creates no order. Shopify native checkout replaces it.
+- **Support chat** — `Chatbot.jsx` gives fixed shortcut answers and links; no AI is connected.
 - **Checkout / payments** — Shopify checkout. The Checkout button explains this; no payment is taken.
 - **Virtual try-on** — UI + `src/lib/tryon.js` integration point (`REACT_APP_TRYON_ENDPOINT`). No result is ever faked.
 - **Order tracking** — validates input, then states tracking isn’t connected. No fake statuses.
