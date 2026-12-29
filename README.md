@@ -74,3 +74,8 @@ Launch: `/launch` — standalone countdown to **7 Jan 2027, 7:00 PM IST** (`src/
 
 ## Viewing form submissions
 `GET /api/admin/submissions?kind=newsletter|contact|returns` with header `X-Admin-Token: <ADMIN_TOKEN>`.
+
+
+## Cloudflare preview
+
+This repository is the original 0PHASE storefront prototype. Its Cloudflare Pages preview is configured as `zero-phase-preview` with the frontend root at `/frontend`, build command `npm run build`, and output directory `build`.
